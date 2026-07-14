@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Mac equivalent of the Windows Scheduled Task. Copy this file to
+  ~/Library/LaunchAgents/com.huggingnews.digest.plist, filling in your own
+  username and pwsh path (check with `which pwsh`), then load it:
+
+    launchctl load ~/Library/LaunchAgents/com.huggingnews.digest.plist
+
+  To stop/remove it later:
+
+    launchctl unload ~/Library/LaunchAgents/com.huggingnews.digest.plist
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.huggingnews.digest</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/opt/homebrew/bin/pwsh</string>
+        <string>-File</string>
+        <string>/Users/YOUR_USERNAME/huggingnews-digest/Send-HuggingNewsDigest.ps1</string>
+    </array>
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>7</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+    <key>RunAtLoad</key>
+    <false/>
+    <key>StandardOutPath</key>
+    <string>/tmp/huggingnews-digest.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/tmp/huggingnews-digest.err.log</string>
+</dict>
+</plist>
